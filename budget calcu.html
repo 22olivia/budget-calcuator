@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Calculator App</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      width: 600px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      background: black;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    input {
+      padding: 8px;
+      width: 120px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .btn {
+      display: block;
+      margin: 15px auto;
+      padding: 10px 20px;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #005fa3;
+    }
+    .result-box {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .box {
+      flex: 1;
+      margin: 5px;
+      padding: 15px;
+      color: white;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .rent { background: #005f73; }
+    .acc { background: #008891; }
+    .emer { background: #0077cc; }
+    .save { background: #aa1155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Budget Calculator App</h2>
+    
+    <p>Enter Amount that you want to Manage</p>
+    <input type="number" id="amount" placeholder="Enter amount"><br><br>
+
+    <p>How would you like to divide your money?</p>
+    Room Rent(%) <input type="number" id="rent" value="35">
+    Accessories(%) <input type="number" id="acc" value="15"><br>
+    Emergency(%) <input type="number" id="emer" value="20">
+    Saving(%) <input type="number" id="save" value="30"><br><br>
+
+    <button class="btn" id="calculate">Evaluate My Money</button>
+
+    <div class="result-box">
+      <div class="box rent" id="rentResult">Room Rent: Rs.0</div>
+      <div class="box acc" id="accResult">Accessories: Rs.0</div>
+      <div class="box emer" id="emerResult">Emergency: Rs.0</div>
+      <div class="box save" id="saveResult">Saving: Rs.0</div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+      $("#calculate").click(function(){
+        let amount = parseFloat($("#amount").val());
+        let rent = parseFloat($("#rent").val());
+        let acc = parseFloat($("#acc").val());
+        let emer = parseFloat($("#emer").val());
+        let save = parseFloat($("#save").val());
+
+        let totalPercent = rent + acc + emer + save;
+
+        if (isNaN(amount) || amount <= 0) {
+          alert("Please enter a valid amount.");
+          return;
+        }
+
+        if (totalPercent !== 100) {
+          alert("The percentages must add up to 100!");
+          return;
+        }
+
+        // Calculations
+        let rentAmount = (amount * rent) / 100;
+        let accAmount = (amount * acc) / 100;
+        let emerAmount = (amount * emer) / 100;
+        let saveAmount = (amount * save) / 100;
+
+        // Display results
+        $("#rentResult").text("Room Rent: Rs." + rentAmount.toFixed(2));
+        $("#accResult").text("Accessories: Rs." + accAmount.toFixed(2));
+        $("#emerResult").text("Emergency: Rs." + emerAmount.toFixed(2));
+        $("#saveResult").text("Saving: Rs." + saveAmount.toFixed(2));
+      });
+    });
+  </script>
+</body>
+</html>
